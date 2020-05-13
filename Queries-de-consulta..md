@@ -1,0 +1,127 @@
+Query que retorna as EPI's cadastradas no sistema: 
+```
+query{
+  personalProtectiveEquipment{
+    edges{
+      node{
+        id
+        name
+        equipmentModel
+        serialNumber
+        description
+      }
+    }
+  }
+}
+```
+
+Query que retorna os equipamentos de trabalho cadastrados:
+```
+query{
+  jobEquipment{
+    edges{
+      node{
+        id
+        name
+        equipmentModel
+        serialNumber
+        description
+      }
+    }
+  }
+}
+```
+
+Query que retorna os tipos de atividades cadastradas:
+```
+query{
+  jobGroup{
+    edges{
+      node{
+        id
+        name
+        description
+      }
+    }
+  }
+```
+
+Query que retorna uma atividade com seu tipo e equipamentos cadastrados:
+```
+query{
+  job{
+    edges{
+      node{
+        id
+        name
+        perMeter
+        valuePerMeter
+        jobGroup{
+          id
+          name
+          description
+        }
+        hasPpe
+        ppe{
+          id
+          name
+          equipmentModel
+          serialNumber
+          description
+        }
+        jobEquipment{
+          id
+          name
+          serialNumber
+          description
+        }
+      }
+    }
+  }
+}
+```
+
+Query que retorna as ordens de serviço criadas:
+```
+query{
+  serviceOrder{
+    edges{
+      node{
+        id
+        title
+        description
+        openDate
+        perMeter
+        closeDate
+        serviceValue
+        jobId{
+          id
+          name
+          perMeter
+          valuePerMeter
+          jobGroup{
+            id
+            name
+            description
+          }
+          hasPpe
+          ppe{
+            id
+            name
+            equipmentModel
+            serialNumber
+            description
+          }
+          jobEquipment{
+            id
+            name
+            equipmentModel
+            serialNumber
+            description
+          }
+        }
+      }
+    }
+  }
+}
+```
